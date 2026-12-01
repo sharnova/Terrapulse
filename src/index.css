@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root,
+  [data-eoc-theme="obsidian-cyan"] {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --tp-accent: #06b6d4;
+    --tp-accent-strong: #0891b2;
+    --tp-accent-soft: rgba(6, 182, 212, 0.14);
+    --tp-accent-border: rgba(34, 211, 238, 0.35);
+    --tp-glow: rgba(6, 182, 212, 0.22);
+    --tp-surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px -12px rgba(2, 6, 23, 0.72);
+  }
+
+  [data-eoc-theme="emerald-basin"] {
+    --tp-accent: #10b981;
+    --tp-accent-strong: #059669;
+    --tp-accent-soft: rgba(16, 185, 129, 0.14);
+    --tp-accent-border: rgba(52, 211, 153, 0.35);
+    --tp-glow: rgba(16, 185, 129, 0.22);
+    --tp-surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px -12px rgba(2, 6, 23, 0.72);
+  }
+
+  [data-eoc-theme="amber-crisis"] {
+    --tp-accent: #f59e0b;
+    --tp-accent-strong: #d97706;
+    --tp-accent-soft: rgba(245, 158, 11, 0.14);
+    --tp-accent-border: rgba(251, 191, 36, 0.38);
+    --tp-glow: rgba(245, 158, 11, 0.22);
+    --tp-surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px -12px rgba(2, 6, 23, 0.72);
+  }
+
+  [data-eoc-theme="daylight-slate"] {
+    --tp-accent: #2563eb;
+    --tp-accent-strong: #1d4ed8;
+    --tp-accent-soft: rgba(37, 99, 235, 0.1);
+    --tp-accent-border: rgba(37, 99, 235, 0.25);
+    --tp-glow: rgba(37, 99, 235, 0.14);
+    --tp-surface-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 22px -12px rgba(15, 23, 42, 0.14);
+  }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile 3D EOC surface elevation */
+.tp-card-3d {
+  box-shadow: var(--tp-surface-bevel);
+}
+
+.tp-accent-ring {
+  box-shadow: 0 0 0 1px var(--tp-accent-border), 0 8px 24px -8px var(--tp-glow);
+}
+
+.tp-accent-btn {
+  background-color: var(--tp-accent);
+  color: #020617;
+}
+
+.tp-accent-btn:hover {
+  background-color: var(--tp-accent-strong);
+}
+
+[data-eoc-theme="daylight-slate"] .tp-accent-btn {
+  color: #ffffff;
+}
+
+/* Custom Leaflet GIS Overrides */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: #0f172a;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.28);
+  padding: 0;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  min-width: 210px;
+}
+
+.leaflet-popup-tip {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.resq-custom-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes village-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.village-focus-ring {
+  animation: village-ring 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .village-focus-ring {
+    animation: none;
+  }
+}

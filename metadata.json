@@ -1,0 +1,6 @@
+{
+  "name": "ResQMap – Rural Disaster Intelligence System",
+  "description": "Rural disaster intelligence platform for monitoring floods, landslides, and cyclones across remote villages with live GIS mapping, satellite and drone damage analysis, and AI-prioritized rescue coordination.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
